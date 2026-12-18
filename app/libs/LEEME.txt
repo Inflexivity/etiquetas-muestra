@@ -1,0 +1,2 @@
+Copia aquí BrotherPrintLibrary.aar (Brother Print SDK for Android v4).
+Se descarga del Brother Developer Center; no se sube al repositorio por su licencia.
