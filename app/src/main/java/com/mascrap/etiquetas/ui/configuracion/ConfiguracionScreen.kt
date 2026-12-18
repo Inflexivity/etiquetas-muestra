@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bluetooth
@@ -28,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -115,6 +117,26 @@ fun ConfiguracionScreen(
                 seleccionado = tamano == estado.config.tamano,
                 onClick = { viewModel.elegirTamano(tamano) },
             )
+        }
+
+        HorizontalDivider(Modifier.padding(vertical = 8.dp))
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .toggleable(value = estado.config.incluirQr, onValueChange = viewModel::cambiarQr, role = Role.Switch)
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text("Código QR con el folio", style = MaterialTheme.typography.bodyLarge)
+                Text(
+                    "Permite escanear la muestra con la cámara o un lector",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(checked = estado.config.incluirQr, onCheckedChange = null)
         }
 
         HorizontalDivider(Modifier.padding(vertical = 8.dp))

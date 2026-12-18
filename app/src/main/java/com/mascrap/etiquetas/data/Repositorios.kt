@@ -1,6 +1,7 @@
 package com.mascrap.etiquetas.data
 
 import android.content.Context
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
@@ -46,6 +47,7 @@ class DataStoreConfiguracionRepository @Inject constructor(
         val MAC = stringPreferencesKey("mac")
         val NOMBRE = stringPreferencesKey("nombre")
         val TAMANO = stringPreferencesKey("tamano")
+        val QR = booleanPreferencesKey("incluir_qr")
     }
 
     override val configuracion: Flow<ConfiguracionImpresora> = context.dataStore.data.map { prefs ->
@@ -55,6 +57,7 @@ class DataStoreConfiguracionRepository @Inject constructor(
             tamano = prefs[Claves.TAMANO]
                 ?.let { nombre -> TamanoEtiqueta.entries.firstOrNull { it.name == nombre } }
                 ?: TamanoEtiqueta.DC_17x54,
+            incluirQr = prefs[Claves.QR] ?: true,
         )
     }
 
@@ -67,5 +70,9 @@ class DataStoreConfiguracionRepository @Inject constructor(
 
     override suspend fun guardarTamano(tamano: TamanoEtiqueta) {
         context.dataStore.edit { it[Claves.TAMANO] = tamano.name }
+    }
+
+    override suspend fun guardarIncluirQr(incluir: Boolean) {
+        context.dataStore.edit { it[Claves.QR] = incluir }
     }
 }

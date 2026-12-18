@@ -17,6 +17,7 @@ interface ConfiguracionRepository {
     val configuracion: Flow<ConfiguracionImpresora>
     suspend fun guardarImpresora(dispositivo: DispositivoBluetooth)
     suspend fun guardarTamano(tamano: TamanoEtiqueta)
+    suspend fun guardarIncluirQr(incluir: Boolean)
 }
 
 interface ImpresoraEtiquetas {

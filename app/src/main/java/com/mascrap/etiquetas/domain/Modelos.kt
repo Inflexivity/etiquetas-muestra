@@ -29,6 +29,8 @@ data class ConfiguracionImpresora(
     val direccionMac: String? = null,
     val nombre: String? = null,
     val tamano: TamanoEtiqueta = TamanoEtiqueta.DC_17x54,
+    /** Agrega un código QR con el folio para escanearlo en el laboratorio. */
+    val incluirQr: Boolean = true,
 ) {
     val lista: Boolean get() = direccionMac != null
 }

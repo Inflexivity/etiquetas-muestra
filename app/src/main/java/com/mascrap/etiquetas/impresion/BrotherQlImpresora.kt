@@ -87,7 +87,7 @@ class BrotherQlImpresora @Inject constructor(
                         PrintImageSettings.Rotation.Rotate0
                     }
                 }
-                val imagen = RenderizadorEtiqueta.renderizar(etiqueta, config.tamano)
+                val imagen = RenderizadorEtiqueta.renderizar(etiqueta, config.tamano, config.incluirQr)
                 val error = driver.printImage(imagen, ajustes)
                 imagen.recycle()
                 if (error.code == PrintError.ErrorCode.NoError) {

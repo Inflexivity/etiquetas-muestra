@@ -68,6 +68,10 @@ class ConfiguracionViewModel @Inject constructor(
         viewModelScope.launch { configuracion.guardarTamano(tamano) }
     }
 
+    fun cambiarQr(incluir: Boolean) {
+        viewModelScope.launch { configuracion.guardarIncluirQr(incluir) }
+    }
+
     fun imprimirPrueba() {
         val config = _estado.value.config
         if (!config.lista) {

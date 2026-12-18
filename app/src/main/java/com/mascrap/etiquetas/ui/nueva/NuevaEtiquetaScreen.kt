@@ -73,7 +73,7 @@ fun NuevaEtiquetaScreen(
         val etiqueta = remember(estado.folio, estado.tipoMuestra, estado.origen, estado.analista) {
             viewModel.etiquetaActual()
         }
-        VistaPreviaEtiqueta(etiqueta, estado.impresora.tamano)
+        VistaPreviaEtiqueta(etiqueta, estado.impresora.tamano, estado.impresora.incluirQr)
 
         OutlinedTextField(
             value = estado.folio,

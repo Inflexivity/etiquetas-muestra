@@ -37,6 +37,7 @@ class ConfiguracionRepositoryFalso(inicial: ConfiguracionImpresora = Configuraci
     override suspend fun guardarImpresora(dispositivo: DispositivoBluetooth) =
         estado.update { it.copy(direccionMac = dispositivo.direccionMac, nombre = dispositivo.nombre) }
     override suspend fun guardarTamano(tamano: TamanoEtiqueta) = estado.update { it.copy(tamano = tamano) }
+    override suspend fun guardarIncluirQr(incluir: Boolean) = estado.update { it.copy(incluirQr = incluir) }
 }
 
 class ImpresoraFalsa(var respuesta: ResultadoImpresion = ResultadoImpresion.Exito) : ImpresoraEtiquetas {

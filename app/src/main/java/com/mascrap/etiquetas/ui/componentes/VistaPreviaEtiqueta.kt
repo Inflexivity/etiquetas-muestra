@@ -18,8 +18,15 @@ import com.mascrap.etiquetas.impresion.RenderizadorEtiqueta
 
 /** Muestra exactamente la imagen que se manda a la impresora. */
 @Composable
-fun VistaPreviaEtiqueta(etiqueta: Etiqueta, tamano: TamanoEtiqueta, modifier: Modifier = Modifier) {
-    val imagen = remember(etiqueta, tamano) { RenderizadorEtiqueta.renderizar(etiqueta, tamano).asImageBitmap() }
+fun VistaPreviaEtiqueta(
+    etiqueta: Etiqueta,
+    tamano: TamanoEtiqueta,
+    incluirQr: Boolean,
+    modifier: Modifier = Modifier,
+) {
+    val imagen = remember(etiqueta, tamano, incluirQr) {
+        RenderizadorEtiqueta.renderizar(etiqueta, tamano, incluirQr).asImageBitmap()
+    }
     val forma = RoundedCornerShape(8.dp)
     Image(
         bitmap = imagen,
