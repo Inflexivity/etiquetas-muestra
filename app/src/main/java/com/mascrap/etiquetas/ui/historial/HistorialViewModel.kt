@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.mascrap.etiquetas.domain.ConfiguracionRepository
 import com.mascrap.etiquetas.domain.Etiqueta
 import com.mascrap.etiquetas.domain.EtiquetaRepository
+import com.mascrap.etiquetas.domain.ExportadorCsv
 import com.mascrap.etiquetas.domain.ImpresoraEtiquetas
 import com.mascrap.etiquetas.domain.ResultadoImpresion
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -57,6 +58,9 @@ class HistorialViewModel @Inject constructor(
     fun eliminar(etiqueta: Etiqueta) {
         viewModelScope.launch { repositorio.eliminar(etiqueta.id) }
     }
+
+    /** El historial completo en CSV, listo para compartir. */
+    fun csv(): String = ExportadorCsv.aCsv(estado.value.etiquetas)
 
     fun mensajeMostrado() = accion.update { it.copy(mensaje = null) }
 }
